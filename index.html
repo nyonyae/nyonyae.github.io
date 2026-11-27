@@ -413,48 +413,89 @@ a {
    9. FLOATING NAVIGATION
 ========================= */
 
+
+/* FLOATING NAVIGATION FIX */
 .bottom-nav {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(440px, calc(100% - 28px));
-  background: rgba(255,255,255,.94);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(0,0,0,.06);
-  border-radius: 30px;
-  padding: 9px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  box-shadow: 0 10px 40px rgba(0,0,0,.12);
-  z-index: 1000;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 20px !important;
+  transform: translateX(-50%) !important;
+
+  width: calc(100% - 30px);
+  max-width: 430px;
+  height: 72px;
+
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 7px;
+  gap: 5px;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 40px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+  z-index: 99999;
 }
 
 .nav-item {
-  padding: 10px 5px;
-  border-radius: 22px;
-  background: transparent;
-  color: #858585;
-  display: flex;
+  flex: 1;
+  height: 58px;
+
+  display: flex !important;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  transition: .2s;
+  justify-content: center;
+
+  gap: 4px;
+
+  background: transparent;
+  border-radius: 30px;
+
+  color: #777;
+  transition: all 0.25s ease;
 }
 
 .nav-icon {
-  font-size: 19px;
+  font-size: 21px;
+  line-height: 1;
 }
 
 .nav-label {
   font-size: 10px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .nav-item.active {
-  background: var(--dark);
-  color: white;
+  background: #20211f;
+  color: #ffffff;
 }
+
+.nav-item:active {
+  transform: scale(0.94);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .bottom-nav {
+    bottom: 14px !important;
+    width: calc(100% - 24px);
+    max-width: none;
+  }
+}
+
+/* Prevent content from being covered */
+body {
+  padding-bottom: 120px !important;
+}
+
 
 /* =========================
    10. CART
