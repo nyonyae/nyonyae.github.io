@@ -4,549 +4,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f4ef">
-<title>YourBrand — Good Food, Good Mood</title>
+<title>MUNCH CLUB® — Good Food. Good Mood.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* =========================
-   1. GLOBAL STYLE
-========================= */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --black: #111111;
+  --cream: #F4F0E8;
+  --lime: #C5FF41;
+  --blue: #635BFF;
 }
 
-:root {
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --dark: #20211f;
-  --muted: #777872;
-  --accent: #d8f36a;
-  --accent-dark: #c4df52;
-  --border: #e8e8e2;
-  --radius: 24px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-  padding-bottom: 110px;
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
 }
 
 button {
   cursor: pointer;
   font-family: inherit;
-  border: none;
 }
 
-img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* =========================
-   2. HEADER
-========================= */
-
-.header {
-  max-width: 1200px;
-  margin: auto;
-  padding: 22px 24px;
+header {
+  padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .logo {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 23px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: #777;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.status {
-  font-size: 12px;
-  background: #e6e8dc;
-  padding: 9px 14px;
-  border-radius: 50px;
-}
-
-.cart-button {
-  background: var(--dark);
-  color: white;
-  border-radius: 50px;
-  padding: 12px 16px;
-  font-size: 13px;
-}
-
-/* =========================
-   3. PAGE SYSTEM
-========================= */
-
-.page {
-  display: none;
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px 24px;
-  animation: fadeIn .3s ease;
-}
-
-.page.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =========================
-   4. HOME / HERO
-========================= */
-
-.hero {
-  background: var(--dark);
-  color: white;
-  border-radius: 32px;
-  min-height: 400px;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  overflow: hidden;
-}
-
-.hero-content {
-  padding: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.tag {
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-
-.hero h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  letter-spacing: -4px;
-  line-height: .98;
-  margin-bottom: 22px;
-}
-
-.hero p {
-  font-size: 15px;
-  line-height: 1.8;
-  color: #d1d1d1;
-  max-width: 400px;
-}
-
-.hero-image {
-  min-height: 350px;
-  background:
-    url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85")
-    center/cover;
-}
-
-.primary-button {
-  display: inline-block;
-  margin-top: 28px;
-  background: var(--accent);
-  color: var(--dark);
-  border-radius: 50px;
-  padding: 16px 24px;
-  font-weight: bold;
-  width: fit-content;
-  font-size: 14px;
-}
-
-.primary-button:hover {
-  background: var(--accent-dark);
-}
-
-/* =========================
-   5. SECTION
-========================= */
-
-.section {
-  margin-top: 48px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.section-heading h2 {
-  font-size: 32px;
+  font-weight: 800;
   letter-spacing: -1.5px;
 }
 
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.feature-card {
-  background: white;
-  border-radius: var(--radius);
-  padding: 24px;
-  min-height: 170px;
-}
-
-.feature-card .emoji {
-  font-size: 34px;
-  margin-bottom: 20px;
-}
-
-.feature-card h3 {
-  margin-bottom: 9px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* =========================
-   6. MENU / ORDER
-========================= */
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.menu-card {
-  background: white;
-  border-radius: 24px;
-  overflow: hidden;
-  transition: transform .2s;
-}
-
-.menu-card:hover {
-  transform: translateY(-4px);
-}
-
-.menu-image {
-  height: 220px;
-  background-size: cover;
-  background-position: center;
-}
-
-.menu-info {
-  padding: 20px;
-}
-
-.menu-info h3 {
-  font-size: 19px;
-  margin-bottom: 8px;
-}
-
-.menu-info p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-  min-height: 40px;
-}
-
-.menu-bottom {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.price {
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.add-button {
-  width: 42px;
-  height: 42px;
-  background: var(--accent);
-  border-radius: 50%;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.add-button:hover {
-  transform: scale(1.05);
-}
-
-/* =========================
-   7. PROMO
-========================= */
-
-.promo-banner {
-  background: var(--accent);
-  padding: 35px;
-  border-radius: 28px;
-  margin-bottom: 20px;
-}
-
-.promo-banner h2 {
-  font-size: 34px;
-  letter-spacing: -1px;
-  margin-bottom: 10px;
-}
-
-.promo-banner p {
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.promo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.promo-card {
-  background: white;
-  padding: 25px;
-  border-radius: 24px;
-}
-
-.promo-card h3 {
-  margin-bottom: 12px;
-}
-
-.promo-code {
-  display: inline-block;
-  background: #f1f1ed;
-  border: 1px dashed #aaa;
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin-top: 15px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-/* =========================
-   8. CUSTOMER SERVICE
-========================= */
-
-.cs-box {
-  background: var(--dark);
+.cart-btn {
+  border: none;
+  background: var(--black);
   color: white;
-  padding: 40px;
-  border-radius: 28px;
-}
-
-.cs-box h1 {
-  font-size: 42px;
-  letter-spacing: -2px;
-  margin-bottom: 16px;
-}
-
-.cs-box p {
-  color: #cccccc;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 500px;
-}
-
-.cs-list {
-  margin-top: 28px;
-  display: grid;
-  gap: 12px;
-}
-
-.cs-item {
-  background: #333431;
-  padding: 20px;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.cs-item span {
-  font-size: 14px;
-}
-
-.cs-item a {
-  color: var(--accent);
-  font-size: 13px;
-}
-
-/* =========================
-   9. FLOATING NAVIGATION
-========================= */
-
-
-/* FLOATING NAVIGATION FIX */
-.bottom-nav {
-  position: fixed !important;
-  left: 50% !important;
-  bottom: 20px !important;
-  transform: translateX(-50%) !important;
-
-  width: calc(100% - 30px);
-  max-width: 430px;
-  height: 72px;
-
-  display: flex !important;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-around;
-
-  padding: 7px;
-  gap: 5px;
-
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  border-radius: 40px;
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-
-  z-index: 99999;
-}
-
-
-<nav class="bottom-nav" id="bottomNav">
-
-  <button class="nav-item active" onclick="showPage('home', this)">
-    <span class="nav-icon">⌂</span>
-    <span class="nav-label">Home</span>
-  </button>
-
-  <button class="nav-item" onclick="showPage('order', this)">
-    <span class="nav-icon">＋</span>
-    <span class="nav-label">Order</span>
-  </button>
-
-  <button class="nav-item" onclick="showPage('promo', this)">
-    <span class="nav-icon">✳</span>
-    <span class="nav-label">Promo</span>
-  </button>
-
-  <button class="nav-item" onclick="showPage('cs', this)">
-    <span class="nav-icon">☏</span>
-    <span class="nav-label">Chat</span>
-  </button>
-
-</nav>
-
-.nav-item {
-  flex: 1;
-  height: 58px;
-
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 4px;
-
-  background: transparent;
-  border-radius: 30px;
-
-  color: #777;
-  transition: all 0.25s ease;
-}
-
-.nav-icon {
-  font-size: 21px;
-  line-height: 1;
-}
-
-.nav-label {
-  font-size: 10px;
+  border-radius: 50px;
+  padding: 12px 18px;
   font-weight: 700;
 }
 
-.nav-item.active {
-  background: #20211f;
-  color: #ffffff;
+.hero {
+  padding: 25px 20px 30px;
 }
 
-.nav-item:active {
-  transform: scale(0.94);
+.hero-tag {
+  display: inline-block;
+  background: var(--lime);
+  padding: 8px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .bottom-nav {
-    bottom: 14px !important;
-    width: calc(100% - 24px);
-    max-width: none;
-  }
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 14vw, 105px);
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -5px;
 }
 
-/* Prevent content from being covered */
-body {
-  padding-bottom: 120px !important;
+.hero h1 span {
+  color: #635BFF;
 }
 
-
-/* =========================
-   10. CART
-========================= */
-
-.cart-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.45);
-  z-index: 2000;
-  justify-content: center;
-  align-items: end;
+.hero p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 350px;
 }
 
-.cart-overlay.show {
+.hero-image {
+  width: 100%;
+  height: 330px;
+  margin-top: 25px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ded7c8;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.marquee {
+  background: var(--black);
+  color: var(--lime);
+  padding: 17px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.menu-section {
+  padding: 45px 20px;
+}
+
+.section-top {
   display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
 }
+
+.section-top h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 43px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.section-top p {
+  font-size: 12px;
+  color: #666;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product-image {
+  position: relative;
+  background: #e5dfd4;
+  border-radius: 17px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  padding-top: 11px;
+}
+
+.product-info h3 {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.product-info p {
+  color: #777;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.add-btn {
+  background: var(--lime);
+  color: var(--black);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.about {
+  background: var(--black);
+  color: var(--cream);
+  padding: 50px 22px;
+}
+
+.about small {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.about h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 46px;
+  letter-spacing: -2px;
+  line-height: .95;
+  margin: 20px 0;
+}
+
+.about p {
+  font-size: 14px;
+  color: #c4c4c4;
+  line-height: 1.8;
+}
+
+.promo {
+  margin: 25px 20px;
+  background: var(--lime);
+  padding: 30px 22px;
+  border-radius: 22px;
+}
+
+.promo h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.promo p {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 30px 20px 100px;
+}
+
+footer p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* CART */
 
 .cart-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: none;
+  z-index: 1000;
+}
+
+.cart-panel.active {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-box {
+  background: var(--cream);
   width: 100%;
-  max-width: 500px;
-  background: white;
-  padding: 25px;
-  border-radius: 28px 28px 0 0;
-  max-height: 85vh;
+  max-width: 430px;
+  height: 100%;
+  padding: 25px 20px;
   overflow-y: auto;
 }
 
@@ -554,222 +286,210 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
-.close-cart {
-  width: 35px;
-  height: 35px;
+.cart-header h2 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.close-btn {
+  border: none;
+  background: var(--black);
+  color: white;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #eee;
+  font-size: 20px;
+}
+
+.cart-items {
+  margin-bottom: 20px;
 }
 
 .cart-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
   gap: 10px;
 }
 
-.cart-item-name {
-  font-size: 14px;
-  font-weight: bold;
+.cart-item-info {
+  flex: 1;
 }
 
-.cart-item-price {
+.cart-item-info h4 {
+  font-size: 14px;
+}
+
+.cart-item-info p {
   font-size: 12px;
-  color: var(--muted);
   margin-top: 5px;
 }
 
-.qty-controls {
+.quantity {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.qty-controls button {
-  width: 30px;
-  height: 30px;
+.quantity button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: var(--lime);
   border-radius: 50%;
-  background: #f0f0ed;
+  font-size: 18px;
 }
 
 .cart-total {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 25px;
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 20px 0;
 }
 
-.checkout-button {
+.checkout-form {
+  display: grid;
+  gap: 12px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
   width: 100%;
-  padding: 17px;
-  background: var(--dark);
-  color: white;
-  border-radius: 50px;
-  margin-top: 20px;
-  font-weight: bold;
-}
-
-.checkout-button:hover {
-  background: #444;
-}
-
-.empty-cart {
-  text-align: center;
-  padding: 30px 10px;
-  color: var(--muted);
+  border: 1px solid #ccc;
+  background: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-family: inherit;
   font-size: 14px;
 }
 
-/* =========================
-   11. FOOTER
-========================= */
-
-.footer {
-  text-align: center;
-  margin: 45px 20px 15px;
-  color: #888;
-  font-size: 12px;
-  line-height: 1.8;
+.checkout-form textarea {
+  min-height: 90px;
+  resize: vertical;
 }
 
-/* =========================
-   12. RESPONSIVE MOBILE
-========================= */
+.checkout-btn {
+  background: var(--black);
+  color: var(--lime);
+  border: none;
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 14px;
+  font-weight: 800;
+}
 
-@media (max-width: 700px) {
+.floating-cart {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: var(--lime);
+  color: var(--black);
+  padding: 17px 20px;
+  border: 2px solid var(--black);
+  border-radius: 50px;
+  font-weight: 800;
+  display: none;
+  z-index: 99;
+}
 
-  body {
-    padding-bottom: 110px;
-  }
+/* RESPONSIVE */
 
-  .header {
-    padding: 18px;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-
-  .status {
-    font-size: 10px;
-    padding: 8px 10px;
-  }
-
-  .cart-button {
-    padding: 11px 13px;
-    font-size: 12px;
-  }
-
-  .page {
-    padding: 10px 16px;
+@media (min-width: 768px) {
+  header {
+    padding: 25px 6%;
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    border-radius: 25px;
-  }
-
-  .hero-content {
-    padding: 30px 24px;
-  }
-
-  .hero h1 {
-    font-size: 52px;
+    padding: 50px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
   }
 
   .hero-image {
-    min-height: 240px;
-    height: 240px;
+    height: 480px;
+    margin: 0;
   }
 
-  .section {
-    margin-top: 35px;
+  .hero h1 {
+    font-size: 100px;
   }
 
-  .section-heading h2 {
-    font-size: 26px;
+  .menu-section {
+    padding: 70px 6%;
   }
 
-  .feature-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
   }
 
-  .feature-card {
-    min-height: auto;
-    padding: 20px;
+  .section-top h2 {
+    font-size: 65px;
   }
 
-  .menu-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+  .about {
+    padding: 80px 10%;
   }
 
-  .menu-image {
-    height: 155px;
+  .about h2 {
+    font-size: 75px;
   }
 
-  .menu-info {
-    padding: 14px;
+  .promo {
+    margin: 40px 6%;
+    padding: 50px;
   }
 
-  .menu-info h3 {
-    font-size: 15px;
+  .promo h2 {
+    font-size: 65px;
   }
 
-  .menu-info p {
-    font-size: 11px;
-    min-height: 48px;
-  }
-
-  .price {
-    font-size: 14px;
-  }
-
-  .add-button {
-    width: 36px;
-    height: 36px;
-    font-size: 21px;
-  }
-
-  .promo-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .promo-banner {
-    padding: 25px;
-  }
-
-  .promo-banner h2 {
-    font-size: 28px;
-  }
-
-  .cs-box {
-    padding: 25px;
-  }
-
-  .cs-box h1 {
-    font-size: 34px;
-  }
-
-  .cs-item {
-    padding: 17px;
+  .cart-box {
+    border-radius: 25px 0 0 25px;
   }
 }
 
-@media (max-width: 360px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  header {
+    padding: 16px;
   }
 
-  .menu-image {
-    height: 210px;
+  .hero {
+    padding: 22px 16px;
+  }
+
+  .hero h1 {
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+
+  .menu-section {
+    padding: 40px 16px;
+  }
+
+  .section-top h2 {
+    font-size: 36px;
+  }
+
+  .products {
+    gap: 10px;
+  }
+
+  .product-info h3 {
+    font-size: 13px;
+  }
+
+  .product-bottom {
+    flex-wrap: wrap;
   }
 }
 </style>
@@ -777,370 +497,259 @@ body {
 
 <body>
 
-<!-- =========================
-     HEADER
-========================= -->
-
-<header class="header">
-  <div class="logo">Your<span>Brand.</span></div>
-
-  <div class="header-right">
-    <div class="status">● Open Today</div>
-    <button class="cart-button" onclick="openCart()">
-      🛒 <span id="cartCount">0</span>
-    </button>
-  </div>
+<header>
+  <div class="logo">MUNCH CLUB®</div>
+  <button class="cart-btn" onclick="openCart()">BAG <span id="cartCount">0</span></button>
 </header>
 
-
-<!-- =========================
-     HOME PAGE
-========================= -->
-
-<main>
-
-<section id="home" class="page active">
-
-  <div class="hero">
-    <div class="hero-content">
-
-      <div class="tag">Food • Happiness • Everyday</div>
-
-      <h1>Good food.<br>Good mood.</h1>
-
-      <p>
-        Makanan enak, dibuat dengan rasa yang
-        bikin hari kamu lebih menyenangkan.
-        Pesan favoritmu tanpa ribet.
-      </p>
-
-      <button class="primary-button" onclick="showPage('order')">
-        Explore Our Menu →
-      </button>
-
-    </div>
-
-    <div class="hero-image"></div>
+<section class="hero">
+  <div>
+    <div class="hero-tag">GOOD FOOD. GOOD MOOD.</div>
+    <h1>HUNGRY?<br><span>WE GOT</span><br>YOU.</h1>
+    <p>Not just food. It's a mood. Good food, bold flavors, and a little happiness in every bite.</p>
   </div>
 
-  <div class="section">
-
-    <div class="section-heading">
-      <h2>Why us?</h2>
-      <p>Simple things, better taste.</p>
-    </div>
-
-    <div class="feature-grid">
-
-      <div class="feature-card">
-        <div class="emoji">🍔</div>
-        <h3>Made with Love</h3>
-        <p>Setiap menu dibuat dengan perhatian pada rasa dan kualitas.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="emoji">⚡</div>
-        <h3>Easy Ordering</h3>
-        <p>Pesan menu favoritmu dengan mudah dan praktis.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="emoji">🛵</div>
-        <h3>Ready to Deliver</h3>
-        <p>Nikmati makanan favorit tanpa harus keluar rumah.</p>
-      </div>
-
-    </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Delicious burger">
   </div>
-
-  <div class="section">
-
-    <div class="section-heading">
-      <h2>Best Seller</h2>
-      <p>Most loved menu</p>
-    </div>
-
-    <div class="menu-grid">
-
-      <div class="menu-card">
-        <div class="menu-image"
-          style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80')">
-        </div>
-
-        <div class="menu-info">
-          <h3>Classic Burger</h3>
-          <p>Juicy burger with fresh ingredients.</p>
-
-          <div class="menu-bottom">
-            <div class="price">Rp25.000</div>
-            <button class="add-button"
-              onclick="addToCart('Classic Burger',25000)">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-card">
-        <div class="menu-image"
-          style="background-image:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80')">
-        </div>
-
-        <div class="menu-info">
-          <h3>Pizza Slice</h3>
-          <p>Cheesy, tasty, and freshly prepared.</p>
-
-          <div class="menu-bottom">
-            <div class="price">Rp20.000</div>
-            <button class="add-button"
-              onclick="addToCart('Pizza Slice',20000)">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-card">
-        <div class="menu-image"
-          style="background-image:url('https://images.unsplash.com/photo-1576089073624-7f1fde7c5a2e?auto=format&fit=crop&w=700&q=80')">
-        </div>
-
-        <div class="menu-info">
-          <h3>Fresh Drink</h3>
-          <p>Refreshing drinks for your daily mood.</p>
-
-          <div class="menu-bottom">
-            <div class="price">Rp12.000</div>
-            <button class="add-button"
-              onclick="addToCart('Fresh Drink',12000)">+</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <button class="primary-button" onclick="showPage('order')">
-      See All Menu →
-    </button>
-
-  </div>
-
 </section>
 
+<div class="marquee">
+  GOOD FOOD • GOOD MOOD • GOOD FOOD • GOOD MOOD
+</div>
 
-<!-- =========================
-     ORDER PAGE
-========================= -->
-
-<section id="order" class="page">
-
-  <div class="section-heading">
+<section class="menu-section" id="menu">
+  <div class="section-top">
     <div>
-      <div class="tag" style="color:#777">ORDER ONLINE</div>
-      <h2>Find your favorite.</h2>
+      <p>MADE TO MAKE YOU HAPPY</p>
+      <h2>OUR MENU.</h2>
     </div>
-    <p>Fresh & delicious</p>
   </div>
 
-  <div class="menu-grid">
-
-    <!-- MENU 1 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>Classic Burger</h3>
-        <p>Burger, fresh vegetables, sauce, and soft bun.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp25.000</div>
-          <button class="add-button" onclick="addToCart('Classic Burger',25000)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU 2 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>Cheese Burger</h3>
-        <p>Beef patty with melted cheese and special sauce.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp30.000</div>
-          <button class="add-button" onclick="addToCart('Cheese Burger',30000)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU 3 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>Pizza Slice</h3>
-        <p>Pizza with cheese and delicious toppings.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp20.000</div>
-          <button class="add-button" onclick="addToCart('Pizza Slice',20000)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU 4 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>French Fries</h3>
-        <p>Crispy fries with your favorite seasoning.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp15.000</div>
-          <button class="add-button" onclick="addToCart('French Fries',15000)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU 5 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>Chicken Rice</h3>
-        <p>Delicious chicken with rice and special seasoning.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp22.000</div>
-          <button class="add-button" onclick="addToCart('Chicken Rice',22000)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU 6 -->
-
-    <div class="menu-card">
-      <div class="menu-image"
-        style="background-image:url('https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80')">
-      </div>
-
-      <div class="menu-info">
-        <h3>Fresh Drink</h3>
-        <p>Cold and refreshing drink for your day.</p>
-
-        <div class="menu-bottom">
-          <div class="price">Rp12.000</div>
-          <button class="add-button" onclick="addToCart('Fresh Drink',12000)">+</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
+  <div class="products" id="products"></div>
 </section>
 
-
-<!-- =========================
-     PROMO PAGE
-========================= -->
-
-<section id="promo" class="page">
-
-  <div class="promo-banner">
-    <div class="tag" style="color:#333">SPECIAL OFFER</div>
-    <h2>More food.<br>Less spending.</h2>
-
-    <p>
-      Nikmati promo spesial dan penawaran menarik
-      untuk menu favoritmu.
-    </p>
-
-    <button class="primary-button" onclick="showPage('order')">
-      Order Now →
-    </button>
-  </div>
-
-  <div class="promo-grid">
-
-    <div class="promo-card">
-      <div class="tag" style="color:#777">PROMO 01</div>
-      <h3>Buy 2 Get 1</h3>
-      <p>Promo pembelian menu pilihan. Cocok untuk makan bareng teman.</p>
-      <div class="promo-code">BUY2GET1</div>
-    </div>
-
-    <div class="promo-card">
-      <div class="tag" style="color:#777">PROMO 02</div>
-      <h3>Combo Hemat</h3>
-      <p>Menu pilihan dalam satu paket dengan harga lebih hemat.</p>
-      <div class="promo-code">COMBO DEAL</div>
-    </div>
-
-    <div class="promo-card">
-      <div class="tag" style="color:#777">PROMO 03</div>
-      <h3>Weekend Treat</h3>
-      <p>Penawaran spesial untuk menemani akhir pekanmu.</p>
-      <div class="promo-code">WEEKEND</div>
-    </div>
-
-    <div class="promo-card">
-      <div class="tag" style="color:#777">PROMO 04</div>
-      <h3>Special Customer</h3>
-      <p>Promo dan penawaran khusus untuk pelanggan setia.</p>
-      <div class="promo-code">SPECIAL</div>
-    </div>
-
-  </div>
-
+<section class="about">
+  <small>WHO WE ARE</small>
+  <h2>NOT JUST FOOD.<br>IT'S A MOOD.</h2>
+  <p>We believe good food can turn an ordinary day into a better one. Simple ingredients, bold flavors, and made with love. Welcome to MUNCH CLUB.</p>
 </section>
 
+<section class="promo">
+  <h2>YOUR CRAVINGS.<br>OUR MISSION.</h2>
+  <p>Whatever your mood, there's something waiting for you.</p>
+</section>
 
-<!-- =========================
-     CUSTOMER SERVICE PAGE
-========================= -->
+<footer>
+  <div class="logo">MUNCH CLUB®</div>
+  <p>GOOD FOOD. GOOD MOOD.</p>
+  <p>© 2026 MUNCH CLUB</p>
+</footer>
 
-<section id="cs" class="page">
+<button class="floating-cart" id="floatingCart" onclick="openCart()">
+  🛍 VIEW YOUR BAG · <span id="floatingCount">0</span> ITEMS
+</button>
 
-  <div class="cs-box">
+<div class="cart-panel" id="cartPanel" onclick="closeCartOutside(event)">
+  <div class="cart-box">
+    <div class="cart-header">
+      <h2>YOUR BAG 🛍</h2>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
 
-    <div class="tag">WE'RE HERE FOR YOU</div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">TOTAL: Rp0</div>
 
-    <h1>Need help?<br>Let's talk.</h1>
+    <form class="checkout-form" onsubmit="checkout(event)">
+      <input id="customerName" placeholder="Nama kamu" required>
+      <input id="customerPhone" type="tel" placeholder="Nomor WhatsApp" required>
+      <textarea id="customerAddress" placeholder="Alamat pengantaran lengkap" required></textarea>
+      <textarea id="customerNote" placeholder="Catatan pesanan (opsional)"></textarea>
+      <button class="checkout-btn" type="submit">ORDER VIA WHATSAPP</button>
+    </form>
+  </div>
+</div>
 
-    <p>
-      Ada pertanyaan tentang menu, pesanan, delivery,
-      atau promo? Hubungi kami, kami siap membantu.
-    </p>
+<script>
+const whatsappNumber = "6281234567890"; // GANTI DENGAN NOMOR WA BISNIS
 
-    <div class="cs-list">
+const menu = [
+  {
+    id: 1,
+    name: "Classic Smash",
+    desc: "Beef • Cheese • Special Sauce",
+    price: 35000,
+    category: "Burger",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 2,
+    name: "Crispy Chicken",
+    desc: "Crispy chicken • Fresh veggies",
+    price: 32000,
+    category: "Burger",
+    image: "https://images.unsplash.com/photo-1606755962771-1f3d1f2f1f4b?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 3,
+    name: "Chicken Rice",
+    desc: "Chicken • Rice • Signature sauce",
+    price: 28000,
+    category: "Rice Bowl",
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 4,
+    name: "Loaded Fries",
+    desc: "Fries • Cheese • Seasoning",
+    price: 22000,
+    category: "Snack",
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 5,
+    name: "Choco Shake",
+    desc: "Chocolate • Milk • Ice cream",
+    price: 18000,
+    category: "Drink",
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 6,
+    name: "Spicy Rice",
+    desc: "Rice • Chicken • Spicy sauce",
+    price: 30000,
+    category: "Rice Bowl",
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+  }
+];
 
-      <div class="cs-item">
-        <span>💬 WhatsApp Order</span>
-        <a href="https://wa.me/6281234567890" target="_blank">
-          Chat Now →
-        </a>
+let cart = [];
+
+function rupiah(value) {
+  return "Rp" + value.toLocaleString("id-ID");
+}
+
+function renderProducts() {
+  const container = document.getElementById("products");
+
+  container.innerHTML = menu.map(item => `
+    <div class="product">
+      <div class="product-image">
+        <img src="${item.image}" alt="${item.name}" loading="lazy">
       </div>
-
-      <div class="cs-item">
-        <span>📦 Order & Delivery</span>
-        <a href="https://wa.me/6281234567890" target="_blank">
-          Ask Us →
-        </a>
+      <div class="product-info">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="product-bottom">
+          <span class="price">${rupiah(item.price)}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+        </div>
       </div>
+    </div>
+  `).join("");
+}
 
-      <div class="cs-item">
-        <span>🕒 Operational Hours</span>
-        <span>10.00 – 22.00</span>
+function addToCart(id) {
+  const item = menu.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({...item, qty: 1});
+  }
+
+  renderCart();
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("floatingCount").textContent = count;
+
+  const floating = document.getElementById("floatingCart");
+  floating.style.display = count > 0 ? "block" : "none";
+
+  document.getElementById("cartItems").innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>${rupiah(item.price)} × ${item.qty}</p>
+      </div>
+      <div class="quantity">
+        <button onclick="changeQty(${item.id}, -1)">−</button>
+        <span>${item.qty}</span>
+        <button onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("cartTotal").textContent = "TOTAL: " + rupiah(total);
+}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("active");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("active");
+}
+
+function closeCartOutside(event) {
+  if (event.target.id === "cartPanel") {
+    closeCart();
+  }
+}
+
+function checkout(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value;
+  const phone = document.getElementById("customerPhone").value;
+  const address = document.getElementById("customerAddress").value;
+  const note = document.getElementById("customerNote").value;
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  let message = `HALO MUNCH CLUB!%0A%0ASaya mau order:%0A%0A`;
+
+  cart.forEach(item => {
+    message += `• ${item.name} x${item.qty} — ${rupiah(item.price * item.qty)}%0A`;
+  });
+
+  message += `%0ATOTAL: ${rupiah(total)}%0A%0A`;
+  message += `Nama: ${name}%0A`;
+  message += `WhatsApp: ${phone}%0A`;
+  message += `Alamat: ${address}%0A`;
+  message += `Catatan: ${note || "-"}`;
+
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + message, "_blank");
+}
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
